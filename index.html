@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Estadístico de Procesos | Problema 1</title>
+  <meta name="description" content="Dashboard estático para GitHub Pages sobre el Problema 1 de Control Estadístico de Procesos: carta Xbar-R, Excel vs Minitab y conclusiones." />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Universidad / Control Estadístico de Procesos</p>
+      <h1>Dyron Jeremy Llalle Mejía</h1>
+      <h2>Problema 1 — Recubrimiento antirreflejo en pantallas Surface Pro</h2>
+      <p class="lead">
+        Dashboard estático, limpio y adaptable para documentar el análisis de la carta <strong>X̄-R</strong>,
+        comparando resultados de <strong>Excel</strong> y <strong>Minitab</strong>.
+      </p>
+      <div class="hero__chips">
+        <span>Subgrupos de 4</span>
+        <span>15 subgrupos</span>
+        <span>Objetivo: 45 µm</span>
+        <span>LSL 42 / USL 48</span>
+      </div>
+    </div>
+    <aside class="hero__summary card">
+      <h3>Diagnóstico rápido</h3>
+      <ul>
+        <li>La carta correcta es <strong>X̄-R</strong> porque la variable es continua y el tamaño de subgrupo es <strong>n = 4</strong>.</li>
+        <li>Los límites de Excel y Minitab <strong>coinciden</strong> (solo cambia el redondeo).</li>
+        <li>La carta de medias muestra una <strong>tendencia ascendente</strong> y varios puntos fuera de control.</li>
+      </ul>
+    </aside>
+  </header>
+
+  <main class="container">
+    <section class="grid two-col">
+      <article class="card">
+        <h3>1) Carta de control adecuada</h3>
+        <p>
+          El espesor del recubrimiento es una <strong>variable continua</strong> medida en micrómetros.
+          Como la muestra se toma en <strong>subgrupos racionales de 4 mediciones consecutivas</strong>,
+          corresponde usar una <strong>carta X̄-R</strong> para vigilar la media y la variabilidad.
+        </p>
+        <div class="callout">
+          <strong>Justificación:</strong> n = 4 es pequeño, por lo que la carta de rangos (R) es adecuada para monitorear la dispersión.
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Datos del proceso</h3>
+        <div class="mini-table">
+          <div><span>Target</span><strong>45 µm</strong></div>
+          <div><span>LSL</span><strong>42 µm</strong></div>
+          <div><span>USL</span><strong>48 µm</strong></div>
+          <div><span>Subgrupos</span><strong>15</strong></div>
+        </div>
+        <p class="muted">
+          Los 15 subgrupos se levantan durante un turno, con mediciones consecutivas por hora.
+        </p>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Excel</p>
+          <h3>2) Fórmulas y cálculo paso a paso</h3>
+        </div>
+        <span class="badge">n = 4 → A2 = 0.729, D3 = 0, D4 = 2.282</span>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula">
+          <h4>Media de cada subgrupo</h4>
+          <code>=PROMEDIO(B2:E2)</code>
+          <p>Copiar hacia abajo para cada fila.</p>
+        </div>
+        <div class="formula">
+          <h4>Rango de cada subgrupo</h4>
+          <code>=MAX(B2:E2)-MIN(B2:E2)</code>
+          <p>Permite evaluar la variación interna del subgrupo.</p>
+        </div>
+        <div class="formula">
+          <h4>Media global de medias</h4>
+          <code>=PROMEDIO(F2:F16)</code>
+          <p><strong>X̄̄ = 45.488333</strong></p>
+        </div>
+        <div class="formula">
+          <h4>Rango promedio</h4>
+          <code>=PROMEDIO(G2:G16)</code>
+          <p><strong>R̄ = 0.373333</strong></p>
+        </div>
+        <div class="formula">
+          <h4>Límites de la carta X̄</h4>
+          <code>UCL = X̄̄ + A2*R̄</code>
+          <code>LCL = X̄̄ - A2*R̄</code>
+          <p><strong>UCL = 45.760493</strong><br><strong>LCL = 45.216173</strong></p>
+        </div>
+        <div class="formula">
+          <h4>Límites de la carta R</h4>
+          <code>UCL = D4*R̄</code>
+          <code>LCL = D3*R̄</code>
+          <p><strong>UCL = 0.851947</strong><br><strong>LCL = 0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Comparación</p>
+          <h3>Excel vs Minitab</h3>
+        </div>
+        <span class="badge badge--soft">Los valores son equivalentes</span>
+      </div>
+
+      <div class="comparison">
+        <div>
+          <h4>Resultados calculados en Excel</h4>
+          <ul class="checklist">
+            <li>X̄̄ = <strong>45.488333</strong></li>
+            <li>R̄ = <strong>0.373333</strong></li>
+            <li>UCL(X̄) = <strong>45.760493</strong></li>
+            <li>LCL(X̄) = <strong>45.216173</strong></li>
+            <li>UCL(R) = <strong>0.851947</strong></li>
+            <li>LCL(R) = <strong>0</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resultados observados en Minitab</h4>
+          <ul class="checklist">
+            <li>Centro de la carta X̄ = <strong>45.488</strong></li>
+            <li>Límite superior X̄ = <strong>45.760</strong></li>
+            <li>Límite inferior X̄ = <strong>45.216</strong></li>
+            <li>Centro de la carta R = <strong>0.3733</strong></li>
+            <li>Límite superior R = <strong>0.8519</strong></li>
+            <li>Límite inferior R = <strong>0</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--success">
+        <strong>Conclusión comparativa:</strong> Minitab y Excel dan el mismo resultado; la diferencia visible es solo por redondeo.
+      </div>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <h3>Ruta en Minitab</h3>
+        <ol class="steps">
+          <li><strong>Assistant</strong> → <strong>Control Charts</strong>.</li>
+          <li>Elegir <strong>Xbar-R</strong> (o <strong>X̄-R</strong>).</li>
+          <li>Cargar las 4 columnas de mediciones o indicar el formato de subgrupos.</li>
+          <li>Ejecutar el asistente para generar la gráfica y el informe de estabilidad.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3>Interpretación técnica</h3>
+        <p>
+          En la carta de medias se observa una <strong>tendencia sostenida al alza</strong> y varios subgrupos fuera de control.
+          Esto sugiere una <strong>causa especial</strong> relacionada con el proceso de sputtering.
+        </p>
+        <p class="muted">
+          Posibles causas: desgaste del blanco, deriva de calibración, cambios térmicos, mantenimiento pendiente o variación en la tasa de deposición.
+        </p>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Evidencia visual</p>
+          <h3>Capturas de soporte</h3>
+        </div>
+        <span class="badge">Tarjetas suaves + bordes redondeados</span>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot">
+          <img src="minitab-grafica-xbar-r.jpg" alt="Gráfica Xbar-R de Minitab" />
+          <figcaption>Gráfica X̄-R de Minitab</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="minitab-informe-estabilidad.jpg" alt="Informe de estabilidad de Minitab" />
+          <figcaption>Informe de estabilidad</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="datos-apoyo-excel.jpg" alt="Datos de apoyo para las gráficas en Excel" />
+          <figcaption>Datos de apoyo en Excel</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <h3>3) Conclusión y acción recomendada</h3>
+        <p>
+          Antes de declarar el proceso fuera de control, conviene <strong>detener la línea en forma preventiva</strong>,
+          revisar la calibración del sistema, verificar el estado del blanco de sputtering y revisar el historial de mantenimiento.
+        </p>
+        <p>
+          La señal de tendencia no debe ignorarse: la calidad óptica del panel puede verse afectada si el espesor continúa desplazándose.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Lectura ejecutiva</h3>
+        <ul class="checklist">
+          <li>Proceso <strong>no estable</strong> en la carta X̄.</li>
+          <li>Variabilidad interna <strong>bajo control</strong> en la carta R.</li>
+          <li>El problema principal está en el <strong>desplazamiento de la media</strong>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Previsualización local</p>
+          <h3>Subir más capturas sin desordenar la página</h3>
+        </div>
+        <span class="badge badge--soft">Opcional para usar en tu PC</span>
+      </div>
+
+      <p class="muted">
+        Selecciona imágenes desde tu equipo para verlas como tarjetas. Esto sirve para probar el dashboard antes de subirlo a GitHub Pages.
+      </p>
+
+      <label class="upload">
+        <input id="imageInput" type="file" accept="image/*" multiple />
+        <span>Elegir imágenes</span>
+      </label>
+
+      <div id="previewGrid" class="gallery gallery--dynamic" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3>Resumen final</h3>
+      <p>
+        El análisis del Problema 1 se resuelve con una <strong>carta X̄-R</strong>.
+        En Excel, los cálculos muestran límites muy cercanos a los que reporta Minitab.
+        La carta de medias indica una tendencia ascendente y puntos fuera de control,
+        por lo que el proceso requiere revisión inmediata de calibración y mantenimiento.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Dyron Jeremy Llalle Mejía</strong>
+      <p>Control Estadístico de Procesos · GitHub Pages</p>
+    </div>
+    <p>Problema 1 — comparación Excel vs Minitab</p>
+  </footer>
+
+  <script src="js/preview.js"></script>
+</body>
+</html>
